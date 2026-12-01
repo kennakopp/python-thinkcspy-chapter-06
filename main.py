@@ -16,25 +16,51 @@ def draw_letter(t, letter):
 def draw_carbon(t):
     """Draws a single CH₂ group (Carbon with 2 Hydrogens)"""
 
-    # Below we are simply calling draw_letter to draw the letters C and H
-    # You will need to modify this function to draw the CH₂ group correctly.
     draw_letter(t, 'C')
+    t.penup()
+    t.left(90)
+    t.forward(5)
+    t.pendown()
+    t.forward(30)
+    t.penup()
+    t.forward(5)
     draw_letter(t, 'H')
+    t.right(180)
+    t.forward(80)
     draw_letter(t, 'H')
+    t.right(180)
+    t.forward(5)
+    t.pendown()
+    t.forward(30)
+    t.penup()
+    t.forward(5)
+    t.right(90)
     
 
 # Exercise 2
 def draw_carbons(t, num_carbons):
     """Draws a straight line of CH₂ groups (without extra Hs at ends)"""
-    # pass simply does nothing, you will need to replace it with your code.
-    pass
+    for i in range(num_carbons):
+        draw_carbon(t)
+        t.forward(5)
+        t.pendown()
+        t.forward(30)
+        t.penup()
+        t.forward(5)
 
 
 # Exercise 3
 def draw_carbon_chain(t, num_carbons):
-    """Draws full CH₃–(CH₂)_n–CH₃ style carbon chain"""    
-    # pass simply does nothing, you will need to replace it with your code.
-    pass
+    """Draws full CH₃–(CH₂)_n–CH₃ style carbon chain"""  
+    draw_letter(t, 'H')
+    t.penup()
+    t.forward(5)
+    t.pendown()
+    t.forward(30)
+    t.penup()
+    t.forward(5)
+    draw_carbons(t, num_carbons)
+    draw_letter(t, 'H')
     
 
 ######
